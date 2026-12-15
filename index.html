@@ -399,21 +399,25 @@ const CONFIG = {
 };
 
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services';
+// Attribution strings are the services' own copyrightText values (MapServer?f=json).
+const ESRI_REFERENCE_ATTRIBUTION = 'Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>';
 const SATELLITE_STYLE = {
   version: 8,
   sources: {
     imagery: {
       type: 'raster', tileSize: 256, maxzoom: 18,
       tiles: [`${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`],
-      attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+      attribution: 'Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community',
     },
     roads: {
       type: 'raster', tileSize: 256, maxzoom: 18,
       tiles: [`${ESRI}/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}`],
+      attribution: ESRI_REFERENCE_ATTRIBUTION,
     },
     places: {
       type: 'raster', tileSize: 256, maxzoom: 18,
       tiles: [`${ESRI}/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}`],
+      attribution: ESRI_REFERENCE_ATTRIBUTION,
     },
   },
   layers: [
@@ -632,7 +636,11 @@ const map = new maplibregl.Map({
   attributionControl: false,
   maxPitch: 70,
 });
-map.addControl(new maplibregl.AttributionControl({ compact: false }), 'bottom-left');
+map.addControl(new maplibregl.AttributionControl({
+  compact: false,
+  // Routes come from the OSRM demo server, which asks users to credit OSRM.
+  customAttribution: 'Routing <a href="https://project-osrm.org/" target="_blank">OSRM</a>',
+}), 'bottom-left');
 
 map.on('error', (e) => {
   console.error('Map error:', e.error || e);
